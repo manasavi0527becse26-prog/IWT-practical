@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+</head>
+<body bgcolor="#F0F7FF" text="#243247">
+    <center>
+        <h1>CHITKARA UNIVERSITY</h1>
+        <h2>Student Registration Form</h2>
+        <p>Enter your details to register as a student.</p>
+    </center>
+    <hr>
+    <form>
+        <table width="100%" cellpadding="10">
+            <tr>
+                <td width="50%" valign="top">
+                    <fieldset>
+                        <legend><b>Personal Information</b></legend>
+                        <p>Full Name:<br>
+                        <input type="text" name="fullname" size="40"></p>
+                        <p>Email Address:<br>
+                        <input type="email" name="email" size="40"></p>
+                        <p>Password:<br>
+                        <input type="password" name="password" size="40"></p>
+                        <p>Date of Birth:<br>
+                        <input type="date" name="dob"></p>
+                        <p><b>Gender:</b><br>
+                        <input type="radio" name="gender" value="Male"> Male
+                        <input type="radio" name="gender" value="Female"> Female
+                        <input type="radio" name="gender" value="Other"> Other</p>
+                    </fieldset>
+                </td>
+                <td width="50%" valign="top">
+                    <fieldset>
+                        <legend><b>Academic Information</b></legend>
+                        <p>Select Course:<br>
+                        <select name="course">
+                            <option value="">Choose a course</option>
+                            <option>B.Tech CSE</option>
+                            <option>B.Tech IT</option>
+                            <option>BCA</option>
+                            <option>MCA</option>
+                        </select></p>
+                        <p><b>Interests:</b><br>
+                        <input type="checkbox" name="interest" value="Coding"> Coding<br>
+                        <input type="checkbox" name="interest" value="Sports"> Sports<br>
+                        <input type="checkbox" name="interest" value="Music"> Music<br>
+                        <input type="checkbox" name="interest" value="Reading"> Reading<br>
+                        <input type="checkbox" name="interest" value="Technology"> Technology</p>
+                        <p>Address:<br>
+                        <textarea name="address" rows="5" cols="40"></textarea></p>
+                    </fieldset>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <fieldset>
+                        <legend><b>Instructions</b></legend>
+                        <ul>
+                            <li>Enter your correct personal details.</li>
+                            <li>Select your course from the dropdown list.</li>
+                            <li>Choose your gender and interests.</li>
+                            <li>Check your details before submitting the form.</li>
+                            <li>Provide a valid email address and date of birth.</li>
+                        </ul>
+                    </fieldset>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="Register">
+                    <input type="reset" value="Clear Form">
+                </td>
+            </tr>
+        </table>
+    </form>
+    <hr>
+    <center>
+        <p><b>Chitkara University, Rajpura, Punjab</b></p>
+        <p>Student Registration Portal</p>
+    </center>
+</body>
+</html>

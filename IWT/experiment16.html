@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 16 - CSS Pseudo-Classes &amp; Pseudo-Elements</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    padding: 30px;
+  }
+  .board {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 2px solid #334155;
+    border-radius: 8px;
+    padding: 25px 30px;
+  }
+  h1 { text-align: center; color: #0f172a; }
+  h1::before { content: "★ "; color: #eab308; }
+  h1::after { content: " ★"; color: #eab308; }
+  .lead-p::first-letter { font-size: 2rem; font-weight: bold; color: #2563eb; }
+  .lead-p::first-line { font-weight: 600; }
+  .items { list-style: none; padding: 0; }
+  .items li {
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+  }
+  .items li:nth-child(odd) { background-color: #f8fafc; }
+  .items li:hover { background-color: #e0f2fe; border-color: #0284c7; }
+  .items li.alert::before { content: "[IMPORTANT] "; color: #dc2626; font-weight: bold; }
+  .items li.fresh::after {
+    content: " NEW";
+    background-color: #16a34a;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+  }
+  .btn-link {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+  .btn-link:hover { background-color: #1d4ed8; }
+  input[type="text"]:focus {
+    outline: none;
+    border: 2px solid #2563eb;
+    background-color: #eff6ff;
+  }
+</style>
+</head>
+<body>
+
+<div class="board">
+  <h1>CSE DEPARTMENT BULLETIN</h1>
+  <p class="lead-p">Welcome to the Computer Science &amp; Engineering notice board. Decorative stars, priority labels, and badges are inserted dynamically using CSS pseudo-elements (<code>::before</code>, <code>::after</code>) and pseudo-classes (<code>:hover</code>, <code>:nth-child</code>, <code>:focus</code>).</p>
+
+  <ul class="items">
+    <li class="alert fresh">Submit Introduction to Web Technologies (26CSE0106) Practical File before Friday.</li>
+    <li class="fresh">Hands-on Bootstrap 5 &amp; Responsive Design session scheduled in Lab 2.</li>
+    <li>Updated CAT-2 and CAT-3 syllabus uploaded on the student portal.</li>
+    <li>Registrations open for Inter-Department Coding &amp; Badminton tournaments.</li>
+  </ul>
+
+  <div style="margin-top: 20px;">
+    <label for="search-box"><strong>Filter Notices:</strong></label>
+    <input type="text" id="search-box" placeholder="Focus input to highlight..." style="padding: 8px; border: 1px solid #94a3b8; border-radius: 4px; width: 240px;">
+    <a href="#" class="btn-link">All Notices</a>
+  </div>
+</div>
+
+</body>
+</html>

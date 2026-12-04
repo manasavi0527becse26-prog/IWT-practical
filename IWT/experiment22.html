@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 22 - GitHub Pages Deployment &amp; Website Maintenance</title>
+<style>
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f6f8fa; color: #24292f; margin: 0; padding: 24px; line-height: 1.6; }
+  .container { max-width: 920px; margin: 0 auto; background: #ffffff; border: 1px solid #d0d7de; border-radius: 8px; padding: 28px; }
+  header { background-color: #24292f; color: #ffffff; padding: 20px; border-radius: 6px; text-align: center; margin-bottom: 24px; }
+  pre { background-color: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 14px; overflow-x: auto; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { border: 1px solid #d0d7de; padding: 10px; text-align: left; }
+  th { background-color: #ddf4ff; }
+  .pass { color: #1a7f37; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1 style="margin:0;">STATIC WEBSITE DEPLOYMENT &amp; MAINTENANCE</h1>
+    <p style="margin:6px 0 0; color:#8b949e;">GitHub Pages Hosting &amp; Post-Deployment Verification (Lab 45–52)</p>
+  </header>
+
+  <h2>1. GitHub Pages Deployment Workflow</h2>
+  <ol>
+    <li>Create a public GitHub repository named <code>manasavi-web-portfolio</code>.</li>
+    <li>Place the main homepage as <code>index.html</code> in the repository root.</li>
+    <li>Commit and push the project files using Git:</li>
+  </ol>
+
+  <pre>git init
+git add .
+git commit -m "Deploy Chitkara IWT static portfolio website"
+git branch -M main
+git remote add origin https://github.com/manasavi-sharma/manasavi-web-portfolio.git
+git push -u origin main</pre>
+
+  <ol start="4">
+    <li>Open <strong>Settings &rarr; Pages</strong> in the GitHub repository.</li>
+    <li>Select <strong>Deploy from a branch</strong>, choose <code>main</code> and <code>/ (root)</code>, and save.</li>
+    <li>Verify the live site at <code>https://manasavi-sharma.github.io/manasavi-web-portfolio/</code>.</li>
+  </ol>
+
+  <h2>2. Website Maintenance Audit Log</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Maintenance Task</th>
+        <th>Verification Performed</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Content Updates</td>
+        <td>Updated semester course details, timetable, and event dates</td>
+        <td class="pass">Updated</td>
+      </tr>
+      <tr>
+        <td>Broken Link Verification</td>
+        <td>Tested all internal fragment links and external educational links</td>
+        <td class="pass">All Valid</td>
+      </tr>
+      <tr>
+        <td>HTML5 &amp; CSS3 Validation</td>
+        <td>Validated source code via W3C Markup &amp; CSS Validators</td>
+        <td class="pass">Passed</td>
+      </tr>
+      <tr>
+        <td>Accessibility &amp; Mobile Check</td>
+        <td>Verified alt attributes, form labels, and responsive breakpoints</td>
+        <td class="pass">Verified</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>

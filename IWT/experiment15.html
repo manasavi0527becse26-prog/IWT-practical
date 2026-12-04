@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 15 - Responsive Campus News Portal</title>
+<style>
+  * { box-sizing: border-box; }
+  html { font-size: 16px; }
+  body {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    background-color: #f9fafb;
+    color: #111827;
+  }
+  .news-header {
+    min-height: 22vh;
+    background-color: #111827;
+    color: #ffffff;
+    padding: 3vh 4vw;
+    text-align: center;
+    border-bottom: 4px solid #dc2626;
+  }
+  .news-header h1 { font-size: clamp(1.6rem, 3.5vw, 2.8rem); margin: 0; }
+  .news-header p { font-family: Arial, sans-serif; font-size: 0.95rem; color: #d1d5db; margin-top: 0.5rem; }
+  .grid-portal {
+    width: 92vw;
+    max-width: 1200px;
+    margin: 2rem auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .story-box {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    padding: 1.25rem;
+    border-radius: 6px;
+  }
+  .kicker {
+    font-family: Arial, sans-serif;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #dc2626;
+    text-transform: uppercase;
+  }
+  @media (min-width: 600px) {
+    .grid-portal { grid-template-columns: 1fr 1fr; }
+    .lead { grid-column: span 2; }
+  }
+  @media (min-width: 992px) {
+    .grid-portal { grid-template-columns: 2fr 1fr 1fr; }
+    .lead { grid-column: span 1; grid-row: span 2; }
+  }
+</style>
+</head>
+<body>
+
+<header class="news-header">
+  <h1>CHITKARA CAMPUS CHRONICLE</h1>
+  <p>Responsive News Portal • Mobile (&lt;600px), Tablet (600px–991px), and Desktop (&ge;992px)</p>
+</header>
+
+<main class="grid-portal">
+  <article class="story-box lead">
+    <span class="kicker">Lead Story • Technology</span>
+    <h2>CSE Students Build Responsive Web Portals in 26CSE0106 Lab</h2>
+    <p>First-year Computer Science &amp; Engineering students demonstrated responsive web layouts using viewport units, relative typography, and CSS media queries across mobile, tablet, and desktop screen sizes.</p>
+  </article>
+  <article class="story-box">
+    <span class="kicker">Sports</span>
+    <h3>Annual Badminton &amp; Athletics Meet</h3>
+    <p>Inter-department tournaments kick off this weekend at the University Sports Complex.</p>
+  </article>
+  <article class="story-box">
+    <span class="kicker">Events</span>
+    <h3>DJ Night Fest 2026 at Zero Ground</h3>
+    <p>OSL announces live music, light shows, and student performances.</p>
+  </article>
+  <article class="story-box">
+    <span class="kicker">Academics</span>
+    <h3>CAT Exam Preparation Workshops</h3>
+    <p>Faculty mentors host revision sessions on HTML5, CSS3, and Bootstrap 5.</p>
+  </article>
+  <article class="story-box">
+    <span class="kicker">Library</span>
+    <h3>24/7 Digital E-Resource Access</h3>
+    <p>New web development e-books and MDN offline guides added to the e-library.</p>
+  </article>
+</main>
+
+</body>
+</html>

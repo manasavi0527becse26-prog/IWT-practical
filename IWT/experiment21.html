@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 21 - Performance-Optimized College Event Page</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    background-color: #f8fafc;
+    color: #0f172a;
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #4b0082, #1e3a8a);
+    color: #ffffff;
+    text-align: center;
+    padding: 28px 16px;
+  }
+  .container { max-width: 1050px; margin: 24px auto; padding: 0 16px; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+  }
+  .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
+  .card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+  .card-body { padding: 14px; }
+  table { width: 100%; border-collapse: collapse; background: #ffffff; margin-top: 16px; }
+  th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
+  th { background-color: #ede9fe; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 style="margin:0;">DJ NIGHT FEST 2026 — OPTIMIZED EVENT WEBPAGE</h1>
+  <p style="margin:6px 0 0;">Cross-Browser Compatibility &amp; Asset Performance Optimization</p>
+</header>
+
+<main class="container">
+  <h2>1. Lazy-Loaded &amp; Dimension-Locked Event Gallery</h2>
+  <p>Images below include explicit <code>width</code> and <code>height</code> attributes to eliminate Cumulative Layout Shift (CLS), compressed 600px widths, and native <code>loading="lazy"</code>.</p>
+
+  <div class="gallery-grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=75"
+           width="600" height="360" loading="lazy" decoding="async" alt="Live Concert Stage Lights">
+      <div class="card-body">
+        <h3 style="margin:0 0 6px;">Main Stage Lighting</h3>
+        <p style="margin:0; font-size:14px; color:#475569;">Compressed image asset with async decoding.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=75"
+           width="600" height="360" loading="lazy" decoding="async" alt="DJ Mixing Console">
+      <div class="card-body">
+        <h3 style="margin:0 0 6px;">Live DJ Booth</h3>
+        <p style="margin:0; font-size:14px; color:#475569;">Responsive grid adapts seamlessly across viewports.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=75"
+           width="600" height="360" loading="lazy" decoding="async" alt="University Fest Crowd">
+      <div class="card-body">
+        <h3 style="margin:0 0 6px;">Zero Ground Arena</h3>
+        <p style="margin:0; font-size:14px; color:#475569;">Zero render-blocking external stylesheets.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>2. Performance Optimization Summary</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Optimization Technique</th>
+        <th>Implementation Details</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Image Compression &amp; Lazy Loading</td>
+        <td>Scaled to <code>w=600</code> at 75% quality with <code>loading="lazy"</code></td>
+        <td>Faster initial page load and lower bandwidth usage</td>
+      </tr>
+      <tr>
+        <td>Explicit Aspect Ratios</td>
+        <td>Added <code>width</code> and <code>height</code> attributes to all images</td>
+        <td>Zero Cumulative Layout Shift (CLS)</td>
+      </tr>
+      <tr>
+        <td>Critical CSS Inlining</td>
+        <td>Inlined lightweight CSS and used system font stack</td>
+        <td>Immediate First Contentful Paint (FCP)</td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 20 - Validated &amp; Debugged College Webpage</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; background-color: #f4f6f9; color: #1f2937; margin: 0; }
+  header { background-color: #1e3a8a; color: #ffffff; text-align: center; padding: 20px; }
+  nav { background-color: #dbeafe; text-align: center; padding: 10px; }
+  nav a { color: #1e3a8a; text-decoration: none; font-weight: bold; margin: 0 14px; }
+  main { max-width: 900px; margin: 24px auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 24px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  th, td { border: 1px solid #94a3b8; padding: 10px; text-align: left; }
+  th { background-color: #e2e8f0; }
+  footer { background-color: #1e3a8a; color: #ffffff; text-align: center; padding: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CHITKARA UNIVERSITY — VALIDATED WEBPAGE</h1>
+  <p>Debugged with Browser Developer Tools &amp; Validated via W3C Standards</p>
+</header>
+
+<nav>
+  <a href="#overview">Overview</a>
+  <a href="#audit">Error Fixes</a>
+  <a href="#tools">Validation Tools</a>
+</nav>
+
+<main>
+  <section id="overview">
+    <h2>1. Alignment &amp; Structural Verification</h2>
+    <p>All HTML5 elements are properly nested and closed, internal anchor links resolve to valid section IDs, and all CSS rules use valid syntax and explicit units.</p>
+  </section>
+
+  <section id="audit">
+    <h2>2. HTML &amp; CSS Debugging Log</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Original Defect</th>
+          <th>Corrected Implementation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Unclosed Elements</td>
+          <td>Unclosed <code>&lt;div&gt;</code> and <code>&lt;td&gt;</code> tags causing layout shifts</td>
+          <td>Balanced all opening and closing HTML5 tags</td>
+        </tr>
+        <tr>
+          <td>Broken Links</td>
+          <td>Anchor links pointing to non-existent fragment IDs</td>
+          <td>Synchronized <code>href="#id"</code> targets across navigation and sections</td>
+        </tr>
+        <tr>
+          <td>CSS Syntax Errors</td>
+          <td>Missing semicolons and unitless width/margin declarations</td>
+          <td>Added explicit <code>px</code>/<code>%</code> units and validated CSS3 rules</td>
+        </tr>
+        <tr>
+          <td>Image Accessibility</td>
+          <td>Missing <code>alt</code> attributes on <code>&lt;img&gt;</code> tags</td>
+          <td>Added descriptive <code>alt</code> text for screen readers and W3C compliance</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tools" style="margin-top: 20px;">
+    <h2>3. Verification Workflow</h2>
+    <ul>
+      <li><strong>Browser DevTools:</strong> Inspected box-model alignment in the Elements panel and checked for 404 errors in the Network tab.</li>
+      <li><strong>W3C Markup &amp; CSS Validators:</strong> Confirmed zero errors and zero warnings.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <small>W3C Validated HTML5 &amp; CSS3 Webpage • Manasavi Sharma (2610990527)</small>
+</footer>
+
+</body>
+</html>

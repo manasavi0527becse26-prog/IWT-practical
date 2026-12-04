@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 12 - Student Profile (CSS Selectors &amp; Specificity)</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1f2937;
+    background-color: #f3f4f6;
+    margin: 24px;
+    line-height: 1.6;
+  }
+  /* Element Selector (0,0,1) */
+  h2 {
+    color: #4b5563;
+    border-bottom: 2px solid #d1d5db;
+    padding-bottom: 4px;
+  }
+  /* Class Selector (0,1,0) */
+  .heading-accent {
+    color: #1d4ed8;
+    border-bottom-color: #1d4ed8;
+  }
+  /* ID Selector (1,0,0) */
+  #student-card {
+    max-width: 850px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 2px solid #1d4ed8;
+    border-radius: 10px;
+    padding: 24px;
+  }
+  #student-card header {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    padding: 18px;
+    border-radius: 6px;
+    text-align: center;
+  }
+  #student-title {
+    margin: 0;
+    font-size: 26px;
+  }
+  /* Child & Adjacent Sibling Combined Selectors */
+  .skill-items > li {
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 6px 12px;
+    margin: 6px 0;
+    border-radius: 4px;
+  }
+  h2 + p {
+    font-weight: 500;
+  }
+  /* Attribute Selectors */
+  a[target="_blank"] {
+    color: #b45309;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  a[href^="mailto:"] {
+    color: #0369a1;
+  }
+  span[data-proficiency="proficient"] {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    float: right;
+  }
+  span[data-proficiency="learning"] {
+    background-color: #059669;
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    float: right;
+  }
+</style>
+</head>
+<body>
+
+<div id="student-card">
+  <header>
+    <h1 id="student-title">Manasavi Sharma</h1>
+    <p style="margin: 4px 0 0;">B.E. Computer Science &amp; Engineering | Roll No: 2610990527</p>
+  </header>
+
+  <section>
+    <h2 class="heading-accent">About Me</h2>
+    <p>First-year B.E. CSE student at Chitkara University, Punjab, from Pathankot. Passionate about problem-solving, web technologies, sports, and trekking.</p>
+  </section>
+
+  <section>
+    <h2 class="heading-accent">Skills &amp; Proficiency (Attribute &amp; Child Selectors)</h2>
+    <ul class="skill-items" style="list-style: none; padding-left: 0;">
+      <li>HTML5 &amp; Semantic Web Design <span data-proficiency="proficient">Proficient</span></li>
+      <li>CSS3 Selectors, Specificity &amp; Inheritance <span data-proficiency="proficient">Proficient</span></li>
+      <li>C Programming &amp; Data Structures <span data-proficiency="learning">Learning</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="heading-accent">Contact &amp; References</h2>
+    <p>
+      Email: <a href="mailto:manasavi.cse@chitkara.edu.in">manasavi.cse@chitkara.edu.in</a> |
+      Docs: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN CSS Reference</a>
+    </p>
+  </section>
+</div>
+
+</body>
+</html>
