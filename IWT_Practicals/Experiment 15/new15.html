@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practical 15 - Manasavi (1st Sem) Product &amp; Service Cards</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    * { margin: 0; padding: 0; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #faf8f5;
+      color: #1c1917;
+    }
+
+    .cat-radio {
+      display: none;
+    }
+
+    /* Full-bleed single-page 3-row layout (100vw x 100vh) */
+    .page-15 {
+      display: grid;
+      grid-template-rows: 14% 64% 22%;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Top Header */
+    .header-bar {
+      background: #ffffff;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e7e5e4;
+    }
+
+    .header-bar h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #1c1917;
+    }
+
+    .header-bar p {
+      font-size: 0.78rem;
+      color: #57534e;
+      margin-top: 2px;
+    }
+
+    .tab-pills {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: #f5f5f4;
+      color: #44403c;
+      border: 1px solid #d6d3d1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-pill:hover {
+      border-color: #b45309;
+      color: #92400e;
+    }
+
+    #cat-all:checked ~ .page-15 label[for="cat-all"],
+    #cat-design:checked ~ .page-15 label[for="cat-design"],
+    #cat-build:checked ~ .page-15 label[for="cat-build"] {
+      background: #92400e;
+      color: #ffffff;
+      border-color: #92400e;
+    }
+
+    /* Main 3-Card Row */
+    .cards-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding: 18px 28px;
+      background: #faf8f5;
+    }
+
+    .card-item {
+      box-sizing: border-box;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 20px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-item:hover {
+      transform: translateY(-2px);
+      border-color: #b45309;
+    }
+
+    .card-featured {
+      background: #fffbeb;
+      border: 2px solid #d97706;
+    }
+
+    .card-accent {
+      background: #ffffff;
+      border: 1px solid #a8a29e;
+      border-top: 4px solid #78716c;
+    }
+
+    #cat-design:checked ~ .page-15 .card-accent {
+      opacity: 0.45;
+    }
+
+    #cat-build:checked ~ .page-15 .card-base {
+      opacity: 0.45;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e7e5e4;
+    }
+
+    .card-head h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.1rem;
+      color: #1c1917;
+    }
+
+    .rate {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .card-copy {
+      font-size: 0.81rem;
+      line-height: 1.5;
+      color: #44403c;
+      margin: 10px 0;
+    }
+
+    .points {
+      list-style: none;
+      font-size: 0.78rem;
+      line-height: 1.48;
+      color: #292524;
+    }
+
+    .points li {
+      padding: 4px 0;
+      border-bottom: 1px solid #f5f5f4;
+    }
+
+    .points li:last-child {
+      border-bottom: none;
+    }
+
+    .box-pill {
+      background: #f5f5f4;
+      color: #292524;
+      border: 1px solid #e7e5e4;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.73rem;
+      line-height: 1.38;
+    }
+
+    .card-featured .box-pill {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      color: #78350f;
+    }
+
+    /* Bottom Notes Strip */
+    .footer-band {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      background: #ffffff;
+      border-top: 1px solid #e7e5e4;
+    }
+
+    .footer-note {
+      padding: 14px 28px;
+      border-right: 1px solid #e7e5e4;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .footer-note h3 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 0.95rem;
+      color: #1c1917;
+    }
+
+    .footer-note p {
+      font-size: 0.78rem;
+      line-height: 1.42;
+      color: #57534e;
+    }
+
+    .footer-meta {
+      padding: 14px 24px;
+      background: #f5f5f4;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: #292524;
+    }
+
+    .check-opt {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <input type="radio" name="p15-cat" id="cat-all" class="cat-radio" checked />
+  <input type="radio" name="p15-cat" id="cat-design" class="cat-radio" />
+  <input type="radio" name="p15-cat" id="cat-build" class="cat-radio" />
+
+  <div class="page-15">
+    <header class="header-bar">
+      <div>
+        <h1>Practical 15 — Product &amp; Service Cards</h1>
+        <p>Manasavi • 1st Sem • Sessions 25-26 • Margins, Padding, Borders, Backgrounds, Width, Height &amp; box-sizing</p>
+      </div>
+      <div class="tab-pills">
+        <label for="cat-all" class="tab-pill">All</label>
+        <label for="cat-design" class="tab-pill">Design</label>
+        <label for="cat-build" class="tab-pill">Build</label>
+      </div>
+    </header>
+
+    <main class="cards-wrap">
+      <article class="card-item card-base">
+        <div class="card-head">
+          <h2>Editorial Grid</h2>
+          <span class="rate">$20/mo</span>
+        </div>
+        <div class="card-copy">
+          Calm, readable layout spacing built for long-form notes, course guides, and clean single-page presentation.
+        </div>
+        <ul class="points">
+          <li>Consistent 20px inner padding across text blocks</li>
+          <li>Soft neutral border and crisp white background</li>
+          <li>Full card height aligned inside the single-page grid</li>
+        </ul>
+        <div class="box-pill">
+          <strong>box-sizing: border-box</strong> • Padding: 20px • Border: 1px solid #e7e5e4
+        </div>
+      </article>
+
+      <article class="card-item card-featured">
+        <div class="card-head">
+          <h2>Balanced Studio</h2>
+          <span class="rate">$34/mo</span>
+        </div>
+        <div class="card-copy">
+          Warm amber highlight card demonstrating how background tint, border emphasis, and controlled dimensions work together cleanly.
+        </div>
+        <ul class="points">
+          <li>2px amber border frames the primary option clearly</li>
+          <li>Includes padding and border inside width and height</li>
+          <li>Zero extra margin overflow or blank bottom gaps</li>
+        </ul>
+        <div class="box-pill">
+          <strong>box-sizing: border-box</strong> • Padding: 20px • Border: 2px solid #d97706
+        </div>
+      </article>
+
+      <article class="card-item card-accent">
+        <div class="card-head">
+          <h2>Print &amp; Web Kit</h2>
+          <span class="rate">$28/mo</span>
+        </div>
+        <div class="card-copy">
+          Structured for clean screen viewing and single-page print output without clipping or spilling onto extra pages.
+        </div>
+        <ul class="points">
+          <li>Top accent border separates card header rhythm</li>
+          <li>Predictable width and height across the row</li>
+          <li>Designed for 1st-semester HTML &amp; CSS practice</li>
+        </ul>
+        <div class="box-pill">
+          <strong>box-sizing: border-box</strong> • Padding: 20px • Top Border: 4px solid #78716c
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer-band">
+      <div class="footer-note">
+        <h3>Box Model Notes</h3>
+        <p>
+          With <code>box-sizing: border-box</code>, padding and borders stay inside each card's declared width and height, while the <code>100vw × 100vh</code> layout keeps the entire page filled on one single page.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <strong>Manasavi • 1st Sem • 26CSE0106</strong>
+        <label class="check-opt">
+          <input type="checkbox" checked />
+          <span>Box model properties &amp; 1-page layout</span>
+        </label>
+        <span>Practical 15 • Single Page</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practical 11 - CSS Basics (Inline, Internal & External)</title>
+  <!-- External CSS Stylesheet -->
+  <link rel="stylesheet" href="practical11-style.css" />
+  <!-- Internal CSS Stylesheet -->
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+
+    .page-grid {
+      display: grid;
+      width: 100vw;
+      height: 100vh;
+      grid-template-columns: 1.15fr 1fr 0.95fr;
+      grid-template-rows: 13% 44% 43%;
+      gap: 0;
+    }
+
+    /* Header spanning all columns */
+    header.banner {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      background: linear-gradient(90deg, #1e3a8a 0%, #0d9488 55%, #4f46e5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 3px solid #facc15;
+    }
+
+    .banner-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .banner-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Row 2, Col 1: Inline vs Internal vs External Demo */
+    .panel-layers {
+      grid-column: 1;
+      grid-row: 2;
+      background-color: #1e293b;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 2px solid #334155;
+      border-bottom: 2px solid #334155;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid #475569;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .layer-box {
+      padding: 9px 12px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+
+    .internal-sample {
+      background-color: #172554;
+      border-left: 4px solid #60a5fa;
+      color: #dbeafe;
+      font-style: italic;
+    }
+
+    .external-sample {
+      background-color: #134e4a;
+      border-left: 4px solid #2dd4bf;
+      color: #ccfbf1;
+      font-variant: small-caps;
+      letter-spacing: 0.03em;
+    }
+
+    /* Row 2, Col 2: CSS Selectors & Colors */
+    .panel-selectors {
+      grid-column: 2;
+      grid-row: 2;
+      background-color: #111827;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 2px solid #334155;
+      border-bottom: 2px solid #334155;
+    }
+
+    #highlight-id {
+      background-color: #312e81;
+      color: #e0e7ff;
+      padding: 7px 10px;
+      border-left: 4px solid #a5b4fc;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .tag-demo p {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    .color-swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .swatch {
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+
+    .sw-hex { background-color: #f59e0b; }
+    .sw-rgb { background-color: #34d399; }
+    .sw-hsl { background-color: #f472b6; }
+    .sw-named { background-color: #a78bfa; }
+
+    /* Row 2, Col 3: Units & Typography */
+    .panel-units {
+      grid-column: 3;
+      grid-row: 2;
+      background-color: #1e293b;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 2px solid #334155;
+    }
+
+    .unit-px {
+      font-size: 14px;
+      color: #fde047;
+    }
+
+    .unit-rem {
+      font-size: 1.05rem;
+      color: #86efac;
+    }
+
+    .unit-em {
+      font-size: 0.95em;
+      color: #93c5fd;
+    }
+
+    .unit-vw {
+      font-size: 1.15vw;
+      color: #f9a8d4;
+      font-weight: 600;
+    }
+
+    .typo-specimen {
+      background-color: #0f172a;
+      padding: 8px 10px;
+      border: 1px solid #334155;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      text-align: justify;
+      color: #e2e8f0;
+    }
+
+    /* Row 3, Col 1-2: Text Styling Showcase */
+    .panel-text-styling {
+      grid-column: 1 / 3;
+      grid-row: 3;
+      background-color: #0f172a;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      border-right: 2px solid #334155;
+    }
+
+    .text-card {
+      background-color: #1e293b;
+      padding: 12px 14px;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .styled-heading {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-decoration: underline wavy #38bdf8;
+      text-transform: capitalize;
+      letter-spacing: 0.06em;
+      color: #f8fafc;
+    }
+
+    .styled-para {
+      font-size: 0.83rem;
+      line-height: 1.42;
+      word-spacing: 0.08em;
+      text-indent: 18px;
+      color: #cbd5e1;
+    }
+
+    .shadow-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fef08a;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .align-right-note {
+      text-align: right;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    /* Row 3, Col 3: Summary & Cascade Rules */
+    .panel-cascade {
+      grid-column: 3;
+      grid-row: 3;
+      background: linear-gradient(160deg, #1e1b4b 0%, #0f172a 100%);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cascade-list {
+      list-style: none;
+      font-size: 0.82rem;
+      line-height: 1.38;
+      color: #e2e8f0;
+    }
+
+    .cascade-list li {
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.3);
+    }
+
+    .cascade-list li:last-child {
+      border-bottom: none;
+    }
+
+    .footer-strip {
+      background-color: #020617;
+      color: #94a3b8;
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      text-align: center;
+      border: 1px solid #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Banner -->
+    <header class="banner">
+      <div class="banner-title">Practical 11: CSS Fundamentals &amp; Text Styling</div>
+      <div class="banner-meta">Course: 26CSE0106 | Sessions 21-22 (Part 1) | Single-Page Layout</div>
+    </header>
+
+    <!-- Panel 1: Inline, Internal & External CSS -->
+    <section class="panel-layers">
+      <h2 class="panel-title">1. Inline, Internal &amp; External CSS</h2>
+      <div class="layer-box" style="background-color: #7c2d12; border-left: 4px solid #fb923c; color: #ffedd5;">
+        <strong>Inline CSS:</strong> Applied directly inside the HTML element via the <code>style</code> attribute for instant, high-priority overrides.
+      </div>
+      <div class="layer-box internal-sample">
+        <strong>Internal CSS:</strong> Defined inside the <code>&lt;style&gt;</code> tag in the document <code>&lt;head&gt;</code> to style this single page consistently.
+      </div>
+      <div class="layer-box external-sample">
+        <strong>External CSS:</strong> Linked via <code>&lt;link rel="stylesheet"&gt;</code> so shared rules scale cleanly across multiple web pages.
+      </div>
+    </section>
+
+    <!-- Panel 2: Selectors & Colors -->
+    <section class="panel-selectors">
+      <h2 class="panel-title">2. Selectors &amp; Color Formats</h2>
+      <div class="tag-demo">
+        <p><strong>Element Selector (p):</strong> Targets all paragraph tags across the layout with uniform spacing and readability.</p>
+      </div>
+      <div id="highlight-id">
+        ID Selector (#highlight-id): Targets a unique element on the page with elevated specificity.
+      </div>
+      <div>
+        <div style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 4px;"><strong>Color Models (HEX, RGB, HSL, Named):</strong></div>
+        <div class="color-swatches">
+          <div class="swatch sw-hex">#F59E0B<br />HEX</div>
+          <div class="swatch sw-rgb">RGB(52,211,153)<br />RGB</div>
+          <div class="swatch sw-hsl">HSL(330,86%,70%)<br />HSL</div>
+          <div class="swatch sw-named">MediumPurple<br />Named</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Units & Typography -->
+    <section class="panel-units">
+      <h2 class="panel-title">3. CSS Units &amp; Typography</h2>
+      <div class="unit-px">Absolute Unit (<code>px</code>): Fixed 14px pixel measurement.</div>
+      <div class="unit-rem">Root Relative (<code>rem</code>): Scales relative to root <code>&lt;html&gt;</code> font size.</div>
+      <div class="unit-em">Parent Relative (<code>em</code>): Scales relative to immediate parent element.</div>
+      <div class="unit-vw">Viewport Unit (<code>vw</code>): Scales dynamically with viewport width.</div>
+      <div class="typo-specimen">
+        <strong>Serif Specimen:</strong> Typography pairs font family, weight, size, line-height, and alignment to establish visual hierarchy without clutter.
+      </div>
+    </section>
+
+    <!-- Panel 4: Basic Text Styling -->
+    <section class="panel-text-styling">
+      <div class="text-card">
+        <h3 class="styled-heading">Text Decoration &amp; Case</h3>
+        <p class="styled-para">
+          Text transformation controls uppercase, lowercase, and capitalized headings while decoration adds underlines, overlines, or line-throughs.
+        </p>
+        <div class="align-right-note">Aligned right for visual balance</div>
+      </div>
+      <div class="text-card">
+        <div class="shadow-text">Text Shadow, Spacing &amp; Indentation</div>
+        <p class="styled-para">
+          Letter spacing, word spacing, line height, and first-line indentation refine dense text blocks so every line reads smoothly on one screen.
+        </p>
+        <div class="footer-strip">100% Viewport Locked | Zero Empty Gaps | 1 Page</div>
+      </div>
+    </section>
+
+    <!-- Panel 5: Priority & Cascade Summary -->
+    <section class="panel-cascade">
+      <h2 class="panel-title">4. Cascade &amp; Page Fit</h2>
+      <ul class="cascade-list">
+        <li><strong>Priority Order:</strong> Inline &gt; ID &gt; Class/Attribute &gt; Element &gt; Browser Default.</li>
+        <li><strong>Box Sizing:</strong> <code>border-box</code> keeps padding and borders inside declared dimensions.</li>
+        <li><strong>Single-Page Rule:</strong> Fixed <code>100vh</code> grid with <code>overflow: hidden</code> guarantees 1 page.</li>
+      </ul>
+      <div class="footer-strip">Practical 11 Complete — Ready for Practical 12</div>
+    </section>
+  </div>
+</body>
+</html>
